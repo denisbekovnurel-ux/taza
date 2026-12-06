@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ky">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#123d32" />
+    <title>Таза кадам — калдыктарды акылдуу башкаруу</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div class="brand"><span class="brand-mark">↻</span> ТАЗА КАДАМ</div>
+        <div class="top-right">
+          <span class="date-label" id="today"></span
+          ><button class="icon-btn" id="themeBtn" aria-label="Түстү алмаштыруу">
+            ◐
+          </button>
+        </div>
+      </header>
+      <nav class="main-nav" aria-label="Негизги бөлүмдөр">
+        <a href="#esep">Эсептегич</a>
+        <a href="#historySection">Жыйынтык</a>
+        <a href="#izdoo">Сорттоо колдонмосу</a>
+        <a href="#goalSection">Максат</a>
+        <a href="#tasksSection">План</a>
+      </nav>
+      <section class="hero">
+        <div class="eyebrow">АЗЫР БАШТА · КҮН САЙЫН УЛАНТ</div>
+        <h1>Таза жашоо<br />бир кадамдан башталат.</h1>
+        <p>
+          Калдыктарыңызды эсептеп, эмнени кайда өткөрүүнү билип, өз өзгөрүүңүздү
+          бир жерден байкаңыз.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#esep">Бүгүнкү эсепти киргизүү ↓</a
+          ><a class="light-link" href="#tasksSection">Планымды көрүү</a>
+        </div>
+        <div class="hero-note">
+          <strong>1 кадам</strong><span>Бүгүнкү тандооңуз эртеңки адат</span>
+        </div>
+      </section>
+      <div class="grid">
+        <main>
+          <section class="card" id="esep">
+            <div class="card-head">
+              <div>
+                <h2>Калдыктарды эсептөө</h2>
+                <p class="sub">
+                  Салмактарды киргизиңиз — үлүшү заматта эсептелет.
+                </p>
+              </div>
+              <span class="badge">Кг менен</span>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="plastic">Пластик жана металл</label
+                ><input
+                  id="plastic"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value="2.5"
+                />
+              </div>
+              <div class="field">
+                <label for="paper">Кагаз жана картон</label
+                ><input
+                  id="paper"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value="1.5"
+                />
+              </div>
+              <div class="field">
+                <label for="glass">Айнек</label
+                ><input id="glass" type="number" min="0" step="0.1" value="1" />
+              </div>
+              <div class="field">
+                <label for="mixed">Аралаш таштанды</label
+                ><input id="mixed" type="number" min="0" step="0.1" value="3" />
+              </div>
+            </div>
+            <div class="result">
+              <div class="result-top">
+                <strong id="resultMain">Жалпы: 8 кг</strong
+                ><span id="resultShare">Кайра иштетүүгө: 63%</span>
+              </div>
+              <div class="bar"><i id="ratio"></i></div>
+              <div class="metrics">
+                <div class="metric">
+                  <small>Кайра иштетилүүчү</small><b id="rec">5 кг</b>
+                </div>
+                <div class="metric">
+                  <small>7 күндүк болжол</small><b id="week">56 кг</b>
+                </div>
+                <div class="metric">
+                  <small>30 күндүк болжол</small><b id="month">240 кг</b>
+                </div>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button class="small-btn green" id="saveMeasure">
+                Өлчөөнү сактоо</button
+              ><button class="small-btn" id="clearMeasure">
+                Сандарды тазалоо</button
+              ><button class="small-btn" id="reportBtn">
+                Жыйынтыкты көчүрүү
+              </button>
+            </div>
+          </section>
+          <section class="card" id="historySection">
+            <div class="card-head">
+              <div>
+                <h2>Өлчөөлөрдүн жыйынтыгы</h2>
+                <p class="sub">Бул түзмөктө гана сакталат.</p>
+              </div>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <span>Жалпы салмак</span><strong id="statKg">0 кг</strong>
+              </div>
+              <div class="stat">
+                <span>Орточо сорттоо</span><strong id="statShare">0%</strong>
+              </div>
+              <div class="stat">
+                <span>Өлчөөлөр</span><strong id="statCount">0</strong>
+              </div>
+            </div>
+            <div class="history" id="history"></div>
+          </section>
+          <section class="card" id="izdoo">
+            <div class="card-head">
+              <div>
+                <h2>Кайсы таштандыны кайда салам?</h2>
+                <p class="sub">
+                  Буюмдун атын жазыңыз же мисалдардын бирин тандаңыз.
+                </p>
+              </div>
+            </div>
+            <div class="lookup">
+              <input
+                class="search"
+                id="itemSearch"
+                placeholder="Мисалы: бөтөлкө, батарейка…"
+                aria-label="Таштанды буюмун издөө"
+              /><button class="small-btn green" id="findItem">Издөө</button>
+            </div>
+            <div class="lookup-list" id="chips"></div>
+            <div class="answer" id="answer">
+              <b id="answerTitle"></b>
+              <p id="answerText"></p>
+            </div>
+          </section>
+        </main>
+        <aside>
+          <section class="card" id="goalSection">
+            <div class="card-head">
+              <div>
+                <h2>Сорттоо боюнча кыскача</h2>
+                <p class="sub">
+                  Таштандыны салуудан мурда тазалап, мүмкүн болсо кургатыңыз.
+                </p>
+              </div>
+            </div>
+            <div class="guide">
+              <div class="guide-item">
+                <div class="guide-title">
+                  <i class="color-dot" style="--dot: #e6a32b"></i>Пластик /
+                  металл
+                </div>
+                <p>Бөтөлкө, банка, таза таңгак. Ичин бошотуп, эзип салыңыз.</p>
+              </div>
+              <div class="guide-item">
+                <div class="guide-title">
+                  <i class="color-dot" style="--dot: #4285cf"></i>Кагаз / картон
+                </div>
+                <p>
+                  Кургак кагаз, гезит, картон. Майлуу же ным кагаз жарабайт.
+                </p>
+              </div>
+              <div class="guide-item">
+                <div class="guide-title">
+                  <i class="color-dot" style="--dot: #47a66b"></i>Айнек
+                </div>
+                <p>
+                  Бөтөлкө жана банка. Сындырып салбаңыз; капкагын өзүнчө
+                  бөлүңүз.
+                </p>
+              </div>
+              <div class="guide-item">
+                <div class="guide-title">
+                  <i class="color-dot" style="--dot: #87948d"></i>Аралаш
+                  калдыктар
+                </div>
+                <p>Кайра иштетүүгө кабыл алынбаган жана кирдеген буюмдар.</p>
+              </div>
+            </div>
+            <div class="warning">
+              <b>Өзгөчө көңүл буруңуз:</b> батарейка, лампа, дары жана
+              электрондук буюмдарды кадимки урнага салбаңыз. Аларды атайын кабыл
+              алуу жайына өткөрүңүз.
+            </div>
+          </section>
+          <section class="card" id="tasksSection">
+            <div class="card-head">
+              <div>
+                <h2>Менин айлык максатым</h2>
+                <p class="sub">Кайра иштетүүгө бөлгөн салмакты көбөйтүңүз.</p>
+              </div>
+            </div>
+            <div class="goal-box">
+              <label for="goal">Максат:</label
+              ><input id="goal" type="number" min="1" value="20" /><b
+                >кг / ай</b
+              >
+            </div>
+            <div class="task-progress"><i id="goalBar"></i></div>
+            <div class="goal-note" id="goalText">
+              Өлчөөгүчтү сактоо менен ийгиликти байкаңыз.
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Таза аймак үчүн план</h2>
+                <p class="sub" id="taskSummary">0 иш аткарылды</p>
+              </div>
+              <span class="badge" id="taskPercent">0%</span>
+            </div>
+            <div class="task-progress"><i id="taskBar"></i></div>
+            <ul class="task-list" id="tasks"></ul>
+            <form class="add-row" id="addTask">
+              <input
+                id="taskInput"
+                placeholder="Жаңы иш кошуу…"
+                required
+              /><button class="small-btn green">Кошуу</button>
+            </form>
+          </section>
+          <div class="tip">
+            <strong>Бүгүнкү пайдалуу кеңеш</strong>
+            <p>
+              Кайра колдонууга жарактуу баштыкты жаныңызда алып жүрүңүз — бир
+              жолку желим баштыктын кереги азаят.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer">
+        Таза кадам · Маалымат жана эсептөөлөр ушул түзмөктө сакталат
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>
